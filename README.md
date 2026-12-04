@@ -6,6 +6,15 @@ landing page** service.
 
 **Live demo:** https://phanthequanghuy04-png.github.io/figma-to-react-landing-demo/
 
+## Accessibility (WCAG 2.2 AA)
+
+Audited 2026-12-05 against WCAG 2.2 AA and fixed in code — see
+**[WCAG-AUDIT.md](WCAG-AUDIT.md)** for the full report (before/after numbers,
+one table per issue, keyboard test log). Results: axe violations 1 rule × 34
+nodes → **0**; Lighthouse Accessibility 95 → **100**; keyboard walkthrough 40
+stops, no traps; no horizontal scroll at 320px. No overlay widget, no
+"100% compliant" claim — this is a 1-page demo audit, not a legal certification.
+
 ## Figma source
 
 Design: **"Whitepace — SaaS Landing Page"** by Al Razi Siam, from the Figma
