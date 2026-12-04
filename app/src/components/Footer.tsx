@@ -33,7 +33,8 @@ export default function Footer() {
               <ul className="mt-4 space-y-3">
                 {col.links.map((link) => (
                   <li key={link}>
-                    <a href="#top" className="text-sm text-white/75 transition hover:text-white">
+                    {/* py-1 makes each link at least 24px tall (WCAG 2.5.8 Target Size). */}
+                    <a href="#top" className="inline-block py-1 text-sm text-white/75 transition hover:text-white">
                       {link}
                     </a>
                   </li>
@@ -48,22 +49,32 @@ export default function Footer() {
             </p>
             <a
               href="#cta"
-              className="group mt-5 inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-medium text-white transition hover:bg-[#3d8bf0]"
+              aria-label="Start today — try Whitepace free"
+              className="group mt-5 inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-medium text-white transition hover:bg-[#1859b8]"
             >
               Start today
-              <span className="transition-transform group-hover:translate-x-0.5">→</span>
+              <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
             </a>
           </div>
         </div>
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-sm text-white/70 sm:flex-row">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <span>English</span>
-            <a href="#top" className="hover:text-white">Terms &amp; privacy</a>
-            <a href="#top" className="hover:text-white">Security</a>
-            <a href="#top" className="hover:text-white">Status</a>
+            <a href="#top" className="inline-block py-1 hover:text-white">Terms &amp; privacy</a>
+            <a href="#top" className="inline-block py-1 hover:text-white">Security</a>
+            <a href="#top" className="inline-block py-1 hover:text-white">Status</a>
           </div>
           <p>© 2026 Whitepace LLC. Demo built from a Figma template.</p>
         </div>
+        <p className="mt-6 text-center text-xs text-white/60">
+          Accessibility demo — audited against WCAG 2.2 AA, see{' '}
+          <a
+            href="https://github.com/phanthequanghuy04-png/figma-to-react-landing-demo/blob/main/WCAG-AUDIT.md"
+            className="underline underline-offset-2 hover:text-white"
+          >
+            WCAG-AUDIT.md
+          </a>
+        </p>
       </div>
     </footer>
   )

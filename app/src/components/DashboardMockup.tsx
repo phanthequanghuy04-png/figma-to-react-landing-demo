@@ -18,7 +18,7 @@ export default function DashboardMockup() {
         <span className="h-3 w-3 rounded-full bg-[#FF5F57]" />
         <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
         <span className="h-3 w-3 rounded-full bg-[#28C840]" />
-        <span className="ml-3 hidden flex-1 items-center rounded-md bg-white px-3 py-1 text-xs text-slate-400 ring-1 ring-slate-200 sm:flex">
+        <span className="ml-3 hidden flex-1 items-center rounded-md bg-white px-3 py-1 text-xs text-slate-500 ring-1 ring-slate-200 sm:flex">
           whitepace.app/workspace
         </span>
       </div>
@@ -52,7 +52,7 @@ export default function DashboardMockup() {
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="text-sm font-bold text-ink sm:text-base">Good morning, team</p>
-              <p className="text-xs text-slate-400">Tuesday, Dec 4 · 4 projects active</p>
+              <p className="text-xs text-slate-500">Tuesday, Dec 4 · 4 projects active</p>
             </div>
             <span className="hidden rounded-full bg-navy px-3 py-1.5 text-xs font-semibold text-white sm:block">
               + New task
@@ -82,7 +82,7 @@ export default function DashboardMockup() {
                 <div className="min-w-0 flex-1">
                   <p
                     className={`truncate text-xs font-medium sm:text-sm ${
-                      task.done ? 'text-slate-400 line-through' : 'text-ink'
+                      task.done ? 'text-slate-500 line-through' : 'text-ink'
                     }`}
                   >
                     {task.label}
@@ -109,14 +109,14 @@ export default function DashboardMockup() {
                 <span
                   key={ini}
                   className={`flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-bold text-white ring-2 ring-white ${
-                    ['bg-brand', 'bg-navy', 'bg-[#E8833A]', 'bg-slate-400'][i]
+                    ['bg-brand', 'bg-navy', 'bg-[#C2410C]', 'bg-slate-500'][i]
                   }`}
                 >
                   {ini}
                 </span>
               ))}
             </div>
-            <p className="text-xs text-slate-400">Anna, Minh and 5 others are online</p>
+            <p className="text-xs text-slate-500">Anna, Minh and 5 others are online</p>
           </div>
         </div>
       </div>

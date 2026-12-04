@@ -29,28 +29,37 @@ export default function Hero() {
           <div className="mt-10 flex flex-wrap items-center gap-5">
             <a
               href="#pricing"
-              className="group flex items-center gap-2 rounded-lg bg-brand px-6 py-3.5 text-base font-medium text-white transition hover:bg-[#3d8bf0] sm:px-8"
+              aria-label="Try Whitepace free — see plans and pricing"
+              className="group flex items-center gap-2 rounded-lg bg-brand px-6 py-3.5 text-base font-medium text-white transition hover:bg-[#1859b8] sm:px-8"
             >
               Try Whitepace free
-              <span className="transition-transform group-hover:translate-x-0.5">→</span>
+              <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
             </a>
-            <a href="#cta" className="text-base font-medium text-white/85 underline-offset-4 hover:underline">
+            <a
+              href="#cta"
+              aria-label="Contact sales — Whitepace for large teams"
+              className="text-base font-medium text-white/85 underline-offset-4 hover:underline"
+            >
               On a big team? Contact sales
             </a>
           </div>
           <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-white/70">
             <span className="flex items-center gap-2">
-              <span className="text-brand">✓</span> Free 14-day trial
+              <span aria-hidden="true" className="text-mist">✓</span> Free 14-day trial
             </span>
             <span className="flex items-center gap-2">
-              <span className="text-brand">✓</span> No credit card required
+              <span aria-hidden="true" className="text-mist">✓</span> No credit card required
             </span>
             <span className="flex items-center gap-2">
-              <span className="text-brand">✓</span> Cancel anytime
+              <span aria-hidden="true" className="text-mist">✓</span> Cancel anytime
             </span>
           </div>
         </div>
-        <DashboardMockup />
+        {/* Decorative product mockup: sample UI, hidden from assistive tech
+            (WCAG 1.1.1). The hero heading + copy carry the meaning. */}
+        <div aria-hidden="true">
+          <DashboardMockup />
+        </div>
       </div>
     </section>
   )

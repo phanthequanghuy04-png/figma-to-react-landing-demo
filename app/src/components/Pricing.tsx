@@ -85,7 +85,7 @@ export default function Pricing() {
             workplace productivity, Whitepace has the right plan for you.
           </p>
           {/* Monthly / Yearly toggle */}
-          <div className="mt-8 inline-flex items-center rounded-full bg-slate-100 p-1.5">
+          <div role="group" aria-label="Billing period" className="mt-8 inline-flex items-center rounded-full bg-slate-100 p-1.5">
             {(['Monthly', 'Yearly'] as const).map((label) => {
               const active = yearly === (label === 'Yearly')
               return (
@@ -95,12 +95,12 @@ export default function Pricing() {
                   onClick={() => setYearly(label === 'Yearly')}
                   aria-pressed={active}
                   className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
-                    active ? 'bg-navy text-white shadow' : 'text-slate-500 hover:text-ink'
+                    active ? 'bg-navy text-white shadow' : 'text-slate-600 hover:text-ink'
                   }`}
                 >
                   {label}
                   {label === 'Yearly' && (
-                    <span className={`ml-1.5 text-xs ${active ? 'text-sun' : 'text-brand'}`}>−20%</span>
+                    <span className={`ml-1.5 text-xs ${active ? 'text-sun' : 'text-navy'}`}>−20%</span>
                   )}
                 </button>
               )
@@ -141,9 +141,10 @@ export default function Pricing() {
               </ul>
               <a
                 href="#cta"
+                aria-label={`Get started with the ${plan.name} plan`}
                 className={`mt-8 rounded-lg px-5 py-3 text-center text-base font-medium transition ${
                   plan.featured
-                    ? 'bg-brand text-white hover:bg-[#3d8bf0]'
+                    ? 'bg-brand text-white hover:bg-[#1859b8]'
                     : 'bg-white text-navy ring-1 ring-navy/25 hover:bg-slate-50'
                 }`}
               >
@@ -152,7 +153,8 @@ export default function Pricing() {
             </article>
           ))}
         </div>
-        <p className="mt-6 text-center text-sm text-muted">
+        {/* Announced when the billing toggle changes (WCAG 4.1.3 Status Messages). */}
+        <p aria-live="polite" className="mt-6 text-center text-sm text-muted">
           {yearly ? 'Yearly billing — you save 20% on every plan.' : 'Switch to yearly billing to save 20%.'}{' '}
           Prices in USD.
         </p>

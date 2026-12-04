@@ -5,8 +5,9 @@ const testimonials = [
     name: 'Oberon Shaw, MCH',
     role: 'Head of Talent Acquisition, North America',
     initials: 'OS',
-    color: '#4F9CF9',
+    color: '#1D6AE5',
     featured: false,
+    ink: '#FFFFFF',
   },
   {
     quote:
@@ -16,6 +17,7 @@ const testimonials = [
     initials: 'OS',
     color: '#FFE492',
     featured: true,
+    ink: '#043873',
   },
   {
     quote:
@@ -25,6 +27,7 @@ const testimonials = [
     initials: 'OS',
     color: '#A7CEFC',
     featured: false,
+    ink: '#043873',
   },
 ]
 
@@ -48,7 +51,7 @@ export default function Testimonials() {
               <svg width="42" height="32" viewBox="0 0 42 32" fill="none" aria-hidden="true">
                 <path
                   d="M0 32V19.2C0 8.5 6.9 1.5 17.4 0l1.8 3.4C12.6 5 8.9 8.9 8.4 14H18v18H0Zm24 0V19.2C24 8.5 30.9 1.5 41.4 0l1.8 3.4C36.6 5 32.9 8.9 32.4 14H42v18H24Z"
-                  fill={t.featured ? '#FFE492' : '#4F9CF9'}
+                  fill={t.featured ? '#FFE492' : '#1D6AE5'}
                   transform="scale(0.9)"
                 />
               </svg>
@@ -65,8 +68,8 @@ export default function Testimonials() {
                 }`}
               >
                 <span
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-sm font-bold text-navy"
-                  style={{ backgroundColor: t.color }}
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-sm font-bold"
+                  style={{ backgroundColor: t.color, color: t.ink ?? '#043873' }}
                 >
                   {t.initials}
                 </span>

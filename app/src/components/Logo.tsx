@@ -10,7 +10,7 @@ export default function Logo({ dark = false }: { dark?: boolean }) {
         />
         <path
           d="M17 9.5 25.5 14.5v9L17 28.5 8.5 23.5v-9L17 9.5Z"
-          fill="#4F9CF9"
+          fill="#1D6AE5"
         />
         <circle cx="17" cy="19" r="3.2" fill="#FFE492" />
       </svg>

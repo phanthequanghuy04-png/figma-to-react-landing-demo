@@ -11,14 +11,14 @@ export default function Sponsors() {
         </h2>
         <div className="mt-12 flex flex-wrap items-center justify-center gap-x-14 gap-y-8 sm:gap-x-20">
           {/* Apple */}
-          <span className="flex items-center gap-2 text-slate-700" aria-label="Apple">
+          <span className="flex items-center gap-2 text-slate-700">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M16.36 11.06c.03 3.1 2.72 4.13 2.75 4.14-.02.08-.43 1.47-1.42 2.92-.86 1.25-1.75 2.5-3.15 2.52-1.38.03-1.82-.82-3.4-.82-1.58 0-2.07.8-3.38.85-1.36.05-2.4-1.36-3.27-2.61C2.72 15.5 1.6 11.9 2.65 9.6c.74-1.6 2.46-2.63 3.94-2.63 1.26 0 2.05.8 3.09.8 1 0 1.61-.8 3.05-.8 1.09 0 2.24.59 3.06 1.61-2.69 1.47-2.25 5.28.57 6.48zM13.4 4.1c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.56-.66.77-1.24 2-1.08 3.18 1.14.09 2.3-.58 3.03-1.46z" />
             </svg>
             <span className="text-2xl font-semibold tracking-tight">Apple</span>
           </span>
           {/* Microsoft */}
-          <span className="flex items-center gap-2.5 text-slate-700" aria-label="Microsoft">
+          <span className="flex items-center gap-2.5 text-slate-700">
             <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
               <rect width="12" height="12" fill="#F35325" />
               <rect x="14" width="12" height="12" fill="#81BC06" />
@@ -28,7 +28,7 @@ export default function Sponsors() {
             <span className="text-2xl font-medium tracking-tight">Microsoft</span>
           </span>
           {/* Slack */}
-          <span className="flex items-center gap-2.5 text-slate-700" aria-label="Slack">
+          <span className="flex items-center gap-2.5 text-slate-700">
             <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
               <path d="M8 3.5a2.3 2.3 0 1 0 0 4.6H8V3.5Zm0 4.6H3.5a2.3 2.3 0 1 0 0 4.6H8V8.1Zm0 4.6v4.6a2.3 2.3 0 1 0 4.6 0v-4.6H8Z" fill="#E01E5A" />
               <path d="M24.5 8a2.3 2.3 0 1 0-4.6 0v.1h4.6V8Zm-4.6 0v4.6a2.3 2.3 0 1 0 4.6 0V8h-4.6Zm-4.6 0H10.7a2.3 2.3 0 1 0 0 4.6h4.6V8Z" fill="#36C5F0" />
@@ -38,7 +38,7 @@ export default function Sponsors() {
             <span className="text-2xl font-bold tracking-tight">Slack</span>
           </span>
           {/* Google */}
-          <span className="flex items-center gap-2.5 text-slate-700" aria-label="Google">
+          <span className="flex items-center gap-2.5 text-slate-700">
             <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
               <path
                 fill="#4285F4"

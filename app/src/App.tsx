@@ -25,8 +25,11 @@ import {
 export default function App() {
   return (
     <div className="min-h-screen bg-white">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
 
         <FeatureSection
@@ -37,6 +40,7 @@ export default function App() {
             </>
           }
           copy="Images, videos, PDFs and audio files are supported. Create math expressions and diagrams directly from the app. Take photos with the mobile app and save them to a note."
+          ctaLabel="Get started with Project Management"
           visual={<NotesVisual />}
         />
 
@@ -47,6 +51,7 @@ export default function App() {
             </>
           }
           copy="With whitepace, share your notes with your colleagues and collaborate them. You can also publish a note to the internet and share the URLs with others."
+          ctaLabel="Get started with Work together"
           visual={<CollabVisual />}
           flip
         />
@@ -58,6 +63,7 @@ export default function App() {
             </>
           }
           copy="Use the web clipper extension, available on Chrome and Firefox, to save web pages or take screenshots as notes."
+          ctaLabel="Get started with the Whitepace extension"
           visual={<ExtensionVisual />}
           dark
         />
@@ -70,6 +76,7 @@ export default function App() {
             </>
           }
           copy="Customise the app with plugins, custom themes and multiple text editors (Rich Text or Markdown). Or create your own scripts and plugins using the Extention API."
+          ctaLabel="Get started customising Whitepace"
           visual={<CustomiseVisual />}
           flip
         />
@@ -84,6 +91,7 @@ export default function App() {
           }
           copy="Access your notes from your computer, phone or tablet by synchronising with various services, including whitepace, Dropbox and OneDrive. The app is available on Windows, macOS, Linux, Android and iOS. A terminal app is also available!"
           cta="Try Taskey free"
+          ctaLabel="Try Taskey free — your work, everywhere you are"
           visual={<DevicesVisual />}
           dark
         />
@@ -95,6 +103,7 @@ export default function App() {
             </>
           }
           copy="The app is open source and your notes are saved to an open format, so you'll always have access to them. Uses End-To-End Encryption (E2EE) to secure your notes and ensure no-one but yourself can access them."
+          ctaLabel="Get started with Whitepace"
           visual={<DataVisual />}
           flip
         />

@@ -15,12 +15,12 @@ export function NotesVisual() {
           {[
             { w: '92%', label: 'Homepage wireframe', tone: 'bg-brand' },
             { w: '68%', label: 'Design system tokens', tone: 'bg-navy' },
-            { w: '41%', label: 'Content migration', tone: 'bg-[#E8833A]' },
+            { w: '41%', label: 'Content migration', tone: 'bg-[#C2410C]' },
           ].map((row) => (
             <div key={row.label}>
               <div className="mb-1 flex justify-between text-xs">
                 <span className="font-medium text-ink">{row.label}</span>
-                <span className="text-slate-400">{row.w}</span>
+                <span className="text-slate-600">{row.w}</span>
               </div>
               <div className="h-2 overflow-hidden rounded-full bg-slate-100">
                 <div className={`h-full rounded-full ${row.tone}`} style={{ width: row.w }} />
@@ -46,9 +46,9 @@ export function NotesVisual() {
 
 export function CollabVisual() {
   const people = [
-    { ini: 'AK', color: '#4F9CF9', note: 'Anna added 3 notes' },
+    { ini: 'AK', color: '#1D6AE5', note: 'Anna added 3 notes' },
     { ini: 'MT', color: '#043873', note: 'Minh is editing' },
-    { ini: 'SL', color: '#E8833A', note: 'Sara commented' },
+    { ini: 'SL', color: '#C2410C', note: 'Sara commented' },
   ]
   return (
     <div className="rounded-2xl bg-[#F7FAFF] p-5 ring-1 ring-slate-100 sm:p-6">
@@ -58,7 +58,7 @@ export function CollabVisual() {
         </span>
         <div className="min-w-0">
           <p className="truncate text-sm font-bold text-ink">Launch checklist — shared note</p>
-          <p className="truncate text-xs text-slate-400">Edited by Anna · 2 min ago</p>
+          <p className="truncate text-xs text-slate-500">Edited by Anna · 2 min ago</p>
         </div>
         <span className="ml-auto shrink-0 rounded-full bg-[#E7F6EC] px-2.5 py-1 text-[11px] font-bold text-[#1E7A34]">
           Live
@@ -78,7 +78,7 @@ export function CollabVisual() {
           </div>
         ))}
       </div>
-      <p className="mt-4 text-center text-xs text-slate-400">3 teammates online in this note right now</p>
+      <p className="mt-4 text-center text-xs text-slate-600">3 teammates online in this note right now</p>
     </div>
   )
 }
@@ -90,7 +90,7 @@ export function ExtensionVisual() {
         <span className="h-3 w-3 rounded-full bg-[#FF5F57]" />
         <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
         <span className="h-3 w-3 rounded-full bg-[#28C840]" />
-        <span className="ml-3 flex-1 rounded-md bg-white px-3 py-1 text-xs text-slate-400 ring-1 ring-slate-200">
+        <span className="ml-3 flex-1 rounded-md bg-white px-3 py-1 text-xs text-slate-500 ring-1 ring-slate-200">
           blog.example.com/how-to-plan-a-launch
         </span>
       </div>
@@ -120,7 +120,7 @@ export function ExtensionVisual() {
 }
 
 export function CustomiseVisual() {
-  const themes = ['#043873', '#4F9CF9', '#FFE492', '#E8833A', '#2EB67D', '#7C5CFF']
+  const themes = ['#043873', '#1D6AE5', '#FFE492', '#E8833A', '#2EB67D', '#7C5CFF']
   return (
     <div className="rounded-2xl bg-[#F7FAFF] p-5 ring-1 ring-slate-100 sm:p-6">
       <div className="flex items-center justify-between">
@@ -215,7 +215,7 @@ export function DataVisual() {
         </span>
         <div>
           <p className="text-sm font-bold text-ink sm:text-base">End-To-End Encryption (E2EE)</p>
-          <p className="text-xs text-slate-400 sm:text-sm">No-one but you can read your notes.</p>
+          <p className="text-xs text-slate-500 sm:text-sm">No-one but you can read your notes.</p>
         </div>
       </div>
       <div className="mt-5 space-y-2.5 font-mono text-[11px] leading-relaxed sm:text-xs">

@@ -4,7 +4,9 @@
 @theme {
   --color-navy: #043873;
   --color-navy-deep: #032b5a;
-  --color-brand: #4f9cf9;
+  /* Brand blue darkened from #4F9CF9 -> #1D6AE5 for WCAG 2.2 AA (1.4.3):
+     white text on #4F9CF9 was 2.81:1; on #1D6AE5 it is 4.95:1. */
+  --color-brand: #1d6ae5;
   --color-sun: #ffe492;
   --color-mist: #a7cefc;
   --color-ink: #212529;
@@ -22,4 +24,47 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---- WCAG 2.2 AA accessibility fixes (2026-12-05) ---- */
+
+/* 2.4.7 Focus Visible / 1.4.11 Non-text Contrast: a strong, visible focus
+   indicator everywhere. Never remove outlines (no `outline: none`). */
+:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+/* On dark (navy) backgrounds the blue outline is invisible (1.93:1),
+   so use the sun-yellow outline there (9.22:1 against navy). */
+header :focus-visible,
+footer :focus-visible,
+.bg-navy :focus-visible,
+.bg-navy-deep :focus-visible {
+  outline-color: #ffe492;
+}
+
+/* 2.4.1 Bypass Blocks: skip link, visually hidden until focused. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100%;
+  z-index: 100;
+  border-radius: 0.5rem;
+  background-color: #043873;
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.15s ease-in-out;
+}
+.skip-link:focus-visible {
+  top: 1rem;
+  outline-color: #ffe492;
+}
+
+/* Keep anchored sections clear of the sticky header. */
+section[id],
+main[id] {
+  scroll-margin-top: 100px;
 }

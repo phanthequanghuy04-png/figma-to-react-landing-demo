@@ -8,6 +8,9 @@ type FeatureSectionProps = {
   underlineWord?: string
   copy: string
   cta?: string
+  /** Accessible name for the CTA link, so repeated "Get Started" links
+      each describe their own section (WCAG 2.4.4 Link Purpose). */
+  ctaLabel?: string
   ctaHref?: string
   visual: ReactNode
   flip?: boolean
@@ -24,6 +27,7 @@ export default function FeatureSection({
   title,
   copy,
   cta = 'Get Started',
+  ctaLabel,
   ctaHref = '#pricing',
   visual,
   flip = false,
@@ -32,7 +36,10 @@ export default function FeatureSection({
   return (
     <section id={id} className={dark ? 'bg-navy' : 'bg-white'}>
       <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-16 sm:py-20 lg:grid-cols-2 lg:px-8 lg:py-24">
-        <div className={flip ? 'lg:order-2' : ''}>
+        {/* min-w-0 on both grid children: without it the grid track grows to
+            the min-content width of the mockup cards (nowrap text) and the
+            page scrolls horizontally at 320px (WCAG 1.4.10 Reflow). */}
+        <div className={flip ? 'min-w-0 lg:order-2' : 'min-w-0'}>
           {eyebrow && (
             <p className={`text-sm font-bold uppercase tracking-[0.18em] ${dark ? 'text-mist' : 'text-brand'}`}>
               {eyebrow}
@@ -50,13 +57,19 @@ export default function FeatureSection({
           </p>
           <a
             href={ctaHref}
-            className="group mt-8 inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-3.5 text-base font-medium text-white transition hover:bg-[#3d8bf0]"
+            aria-label={ctaLabel ?? cta}
+            className="group mt-8 inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-3.5 text-base font-medium text-white transition hover:bg-[#1859b8]"
           >
             {cta}
-            <span className="transition-transform group-hover:translate-x-0.5">→</span>
+            <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
           </a>
         </div>
-        <div className={flip ? 'lg:order-1' : ''}>{visual}</div>
+        {/* The visual is a decorative CSS illustration of the product UI;
+            its sample text duplicates the section heading + copy, so hide it
+            from assistive technology (WCAG 1.1.1 decorative). */}
+        <div aria-hidden="true" className={flip ? 'min-w-0 lg:order-1' : 'min-w-0'}>
+          {visual}
+        </div>
       </div>
     </section>
   )

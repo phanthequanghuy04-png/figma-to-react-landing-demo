@@ -12,14 +12,19 @@ export default function Cta() {
         </p>
         <a
           href="#pricing"
-          className="group mt-9 inline-flex items-center gap-2 rounded-lg bg-brand px-7 py-3.5 text-base font-medium text-white transition hover:bg-[#3d8bf0]"
+          aria-label="Try Whitepace free — see plans and pricing"
+          className="group mt-9 inline-flex items-center gap-2 rounded-lg bg-brand px-7 py-3.5 text-base font-medium text-white transition hover:bg-[#1859b8]"
         >
           Try Whitepace free
-          <span className="transition-transform group-hover:translate-x-0.5">→</span>
+          <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
         </a>
         <p className="mt-6 text-sm text-white/70">
           On a big team?{' '}
-          <a href="#pricing" className="font-medium text-white underline-offset-4 hover:underline">
+          <a
+            href="#pricing"
+            aria-label="Contact sales — Whitepace for large teams"
+            className="font-medium text-white underline-offset-4 hover:underline"
+          >
             Contact sales
           </a>
         </p>
