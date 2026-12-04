@@ -67,3 +67,44 @@ section[id],
 main[id] {
   scroll-margin-top: 100px;
 }
+
+/* ---- v2 foundation: motion tokens (2026-12-05) ---- */
+
+/* Scroll reveal (used by <Reveal>): fade + slide up 12px. Only transform
+   and opacity are animated, so reveals stay cheap for the compositor. */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Below-fold sections: let the browser skip offscreen layout/paint work. */
+.content-visibility-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+/* WCAG 2.2.2 / prefers-reduced-motion: turn off motion for users who asked
+   for it — smooth scrolling, reveals, and all other animations. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
