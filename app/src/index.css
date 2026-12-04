@@ -89,6 +89,28 @@ main[id] {
   contain-intrinsic-size: auto 600px;
 }
 
+/* CSS-only testimonial carousel slide-in (2026-12-05, replaces the
+   lazy-loaded Motion wrapper — its ~55 KB of chunks pushed total JS over
+   the ≤130 KB budget). Enter from opacity 0 / translateX(32px), 0.35s
+   ease-out — the enter half of the old Motion transition. The slide div
+   is keyed by index in Testimonials.tsx, so the animation replays on
+   every slide change. Under prefers-reduced-motion the global rule below
+   collapses this to ~0ms. */
+@keyframes carousel-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.carousel-slide {
+  animation: carousel-slide-in 0.35s ease-out;
+  will-change: opacity, transform;
+}
+
 /* WCAG 2.2.2 / prefers-reduced-motion: turn off motion for users who asked
    for it — smooth scrolling, reveals, and all other animations. */
 @media (prefers-reduced-motion: reduce) {

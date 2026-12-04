@@ -40,7 +40,7 @@ in git: the same page, static. v2 is the same page, alive.
 |---|---|---|
 | Hero | ![Hero v1](docs/screenshots/v1-hero-1440.png) | ![Hero v2](docs/screenshots/v2-hero-1440.png) |
 | Interactions | 1 — the Monthly/Yearly pricing toggle | 10+ — dashboard mini-app (tick tasks, live weekly-goal bar, today's date), scroll reveals, navbar dropdowns + scroll-spy + reading progress, testimonial carousel (dots, prev/next, 6s autoplay, pauses on hover/focus), FAQ accordion, pricing calculator (team-size slider), validated email form, theme picker, back-to-top |
-| Motion | none | CSS + IntersectionObserver reveals; Motion (Framer Motion) lazy-loaded for the testimonial carousel only |
+| Motion | none | CSS + IntersectionObserver reveals; CSS-only testimonial carousel (Motion was removed 2026-12-05 to meet the ≤130 KB JS budget — same 6s autoplay, pause on hover/focus, prev/next, dots) |
 | Accessibility | WCAG 2.2 AA audited, axe 0 violations | same, re-measured after v2 (see below) |
 
 v1 hero detail: the date was hardcoded ("Tuesday, Dec 4") and the task list
@@ -100,11 +100,14 @@ build served by `vite preview`, in headless Chromium. Full reports:
 
 |  | Performance | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
-| **Mobile** | **98** | **100** | **96** | **100** |
+| **Mobile** | **99** | **100** | **96** | **100** |
 | **Desktop** | **100** | **100** | **96** | **100** |
 
-Mobile detail: FCP 1.4s, LCP 1.4s, TBT 140ms, CLS 0, Speed Index 1.6s.
-Desktop detail: FCP 0.4s, LCP 0.7s, TBT 10ms, CLS 0, Speed Index 0.7s.
+Mobile detail: FCP 1.4s, LCP 1.4s, TBT 120ms, CLS 0, Speed Index 1.4s.
+Desktop detail: FCP 0.4s, LCP 0.5s, TBT 0ms, CLS 0.001, Speed Index 0.7s.
+(Mobile Performance was 97 on the first run after the carousel change and
+99 on the two re-runs — normal run-to-run variance on this machine; the
+99 above is from the final run, reports saved alongside.)
 
 - **axe-core: 0 violations** (Critical/Serious: 0) — run against the same
   served build, full page. See **[WCAG-AUDIT.md](WCAG-AUDIT.md)** for the
@@ -116,14 +119,17 @@ Desktop detail: FCP 0.4s, LCP 0.7s, TBT 10ms, CLS 0, Speed Index 0.7s.
   font loads and the error does not occur. It is an environment artefact,
   not a site bug — recorded honestly rather than hidden.
 - **Bundle (gzip, measured from the production build):** total JS
-  **141.75 KB** — main chunk 86.77 KB + lazy-loaded Motion chunks ~55 KB.
-  That is **over the ≤130 KB budget** in the v2 spec. The FAQ accordion was
-  converted from Motion to a CSS-only height transition after the first
-  measurement (mobile Performance 94, TBT 290ms) — that took mobile
-  Performance to 98 and TBT to 140ms, but Motion is still lazy-loaded for
-  the testimonial carousel, so the total only fell from ~146 KB to
-  141.75 KB. The number is recorded as-is; the next step, if the budget
-  must be met, is replacing the carousel animation with CSS too.
+  **87.2 KB** (independent `gzip -c` measurement; Vite reports 88.11 KB
+  for the same chunk) — a single chunk, **under the ≤130 KB budget**.
+  Previously 141.75 KB (main 86.77 KB + lazy-loaded Motion chunks ~55 KB).
+  The FAQ accordion was converted from Motion to a CSS-only height
+  transition first (mobile Performance 94 → 98, TBT 290ms → 140ms); on
+  2026-12-05 the testimonial carousel was converted the same way — a CSS
+  keyframe entry animation (`.carousel-slide` in `index.css`, keyed by
+  slide index) — and the `motion` dependency was removed entirely. Same
+  carousel behaviour kept and verified live: 6s autoplay, pause on
+  hover/focus, prev/next buttons, dots, no autoplay under
+  `prefers-reduced-motion`; axe 0 violations after the change.
 - **Responsive / reflow:** no horizontal overflow at 390px, 768px or
   1440px (measured `documentElement.scrollWidth === innerWidth` at all
   three widths — WCAG 1.4.10). Tablet layout: hero 1 column with a
@@ -141,8 +147,9 @@ Desktop detail: FCP 0.4s, LCP 0.7s, TBT 10ms, CLS 0, Speed Index 0.7s.
   file; the Figma-vs-live table above is the evidence.
 - **Responsive on 3 devices** — mobile 390px / tablet 768px (its own
   layout, not just "mobile stretched") / desktop 1440px.
-- **Motion / Framer Motion** — scroll reveals (IntersectionObserver +
-  CSS), hero entrance, count-ups, and a lazy-loaded Motion carousel.
+- **CSS-only animation** — scroll reveals (IntersectionObserver +
+  CSS), hero entrance, count-ups, and a CSS-only testimonial carousel
+  (Motion was removed 2026-12-05 — see the bundle note above).
 - **WCAG 2.2 AA** — skip link, visible focus rings on light and dark
   backgrounds, 4.5:1+ text contrast, correct ARIA, `prefers-reduced-motion`
   respected everywhere, axe 0 violations.
@@ -165,8 +172,9 @@ Desktop detail: FCP 0.4s, LCP 0.7s, TBT 10ms, CLS 0, Speed Index 0.7s.
    (the `#1D6AE5` blue), ARIA on every interactive widget, reduced-motion
    support; then measure with axe-core and fix to 0 violations.
 4. **Measure, then ship** — Lighthouse mobile + desktop on the production
-   build, fix what the numbers point at (the FAQ Motion trim above), record
-   the real scores in this README, and deploy to GitHub Pages.
+   build, fix what the numbers point at (the FAQ and carousel CSS-only
+   conversions above), record the real scores in this README, and deploy
+   to GitHub Pages.
 
 ## Credits
 
@@ -180,7 +188,8 @@ Desktop detail: FCP 0.4s, LCP 0.7s, TBT 10ms, CLS 0, Speed Index 0.7s.
 
 - React 19 + TypeScript + Vite 8
 - Tailwind CSS v4 (`@tailwindcss/vite`)
-- Motion v12 (`motion/react`, lazy-loaded — testimonial carousel only)
+- No animation library — all motion is CSS + IntersectionObserver
+  (Motion was removed 2026-12-05 to meet the ≤130 KB JS budget)
 - Deployed with GitHub Pages (`.github/workflows/pages.yml`)
 
 ## Run it locally

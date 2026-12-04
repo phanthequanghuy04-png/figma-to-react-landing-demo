@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState } from 'react'
 import { testimonials, type Testimonial } from '../data/content'
 import Reveal from './Reveal'
 
@@ -9,40 +9,17 @@ import Reveal from './Reveal'
  * hover/focus. The middle slide (James Okafor) keeps the navy card from
  * the original layout.
  *
- * Motion (Framer Motion) is lazy-loaded via React.lazy so the animation
- * code never touches the first paint (spec §8.2). The lazy wrapper stays
- * mounted and owns AnimatePresence, so the exit animation can play when
- * the active slide changes. With `prefers-reduced-motion` there is no
- * autoplay and no slide animation at all.
+ * CSS-only animation (2026-12-05): the slide transition used to be a
+ * lazy-loaded Motion (Framer Motion) wrapper, but its chunks cost ~55 KB
+ * gzipped and pushed total JS over the ≤130 KB budget. The animation is
+ * now a plain CSS keyframe (`.carousel-slide` in index.css) on a div
+ * keyed by the active index, so it replays on every slide change: enter
+ * from opacity 0 / translateX(32px), 0.35s ease-out — exactly the enter
+ * half of the old Motion transition. There is no exit animation (the old
+ * slide is replaced instantly); the entering slide covers the change.
+ * With `prefers-reduced-motion` there is no autoplay and no slide
+ * animation at all (the global rule in index.css collapses animations).
  */
-const CarouselMotion = lazy(() =>
-  import('motion/react').then((m) => ({
-    default: function CarouselMotionInner({
-      active,
-      reduced,
-      children,
-    }: {
-      active: number
-      reduced: boolean
-      children: ReactNode
-    }) {
-      if (reduced) return <>{children}</>
-      return (
-        <m.AnimatePresence mode="wait" initial={false}>
-          <m.motion.div
-            key={active}
-            initial={{ opacity: 0, x: 32 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -32 }}
-            transition={{ duration: 0.35, ease: 'easeOut' }}
-          >
-            {children}
-          </m.motion.div>
-        </m.AnimatePresence>
-      )
-    },
-  })),
-)
 
 function TestimonialCard({ t }: { t: Testimonial }) {
   return (
@@ -133,11 +110,12 @@ export default function Testimonials() {
             onBlur={() => setPaused(false)}
           >
             <div aria-live="polite" className="mx-auto max-w-[720px]">
-              <Suspense fallback={<TestimonialCard t={active} />}>
-                <CarouselMotion active={index} reduced={reducedMotion}>
-                  <TestimonialCard t={active} />
-                </CarouselMotion>
-              </Suspense>
+              {/* key={index} remounts the slide on every change, replaying
+                  the CSS entry animation. Under prefers-reduced-motion the
+                  global rule collapses the animation to ~0ms. */}
+              <div key={index} className={reducedMotion ? undefined : 'carousel-slide'}>
+                <TestimonialCard t={active} />
+              </div>
             </div>
             <div className="mt-8 flex items-center justify-center gap-3">
               <button
