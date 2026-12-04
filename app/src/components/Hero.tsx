@@ -1,7 +1,29 @@
+import { useEffect, useState } from 'react'
 import DashboardMockup from './DashboardMockup'
 import Swash from './Swash'
 
+/**
+ * Hero entrance: each block fades + slides up in turn (headline lines,
+ * subheadline, CTAs, trust row), the dashboard mockup slides in from the
+ * right with a slight scale, and the "Free 14-day trial" badge appears
+ * last. Only transform + opacity are animated; the global
+ * prefers-reduced-motion rule in index.css collapses every transition to
+ * ~0ms, so the hero appears instantly for users who asked for less motion.
+ */
 export default function Hero() {
+  const [entered, setEntered] = useState(false)
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setEntered(true))
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
+  const rise = () =>
+    `transition-all duration-700 ease-out ${
+      entered ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+    }`
+  const delayStyle = (delay: number) => ({ transitionDelay: `${delay}ms` })
+
   return (
     <section id="top" className="relative overflow-hidden bg-navy">
       {/* Decorative swirl, like the Figma hero background */}
@@ -16,17 +38,24 @@ export default function Hero() {
       <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:px-8 lg:py-24">
         <div>
           <h1 className="text-[40px] font-bold leading-[1.12] tracking-tight text-white sm:text-[56px] lg:text-[64px]">
-            Get More Done with{' '}
-            <span className="relative inline-block whitespace-nowrap">
-              whitepace
-              <Swash />
+            <span className={`block ${rise()}`} style={delayStyle(0)}>
+              Get More Done with
+            </span>
+            <span className={`block ${rise()}`} style={delayStyle(120)}>
+              <span className="relative inline-block whitespace-nowrap">
+                whitepace
+                <Swash />
+              </span>
             </span>
           </h1>
-          <p className="mt-6 max-w-[540px] text-base leading-relaxed text-white/85 sm:text-lg">
+          <p
+            className={`mt-6 max-w-[540px] text-base leading-relaxed text-white/85 sm:text-lg ${rise()}`}
+            style={delayStyle(240)}
+          >
             Project management software that enables your teams to collaborate,
             plan, analyse and manage everyday tasks.
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-5">
+          <div className={`mt-10 flex flex-wrap items-center gap-5 ${rise()}`} style={delayStyle(360)}>
             <a
               href="#pricing"
               aria-label="Try Whitepace free — see plans and pricing"
@@ -44,20 +73,27 @@ export default function Hero() {
             </a>
           </div>
           <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-white/70">
-            <span className="flex items-center gap-2">
-              <span aria-hidden="true" className="text-mist">✓</span> Free 14-day trial
-            </span>
-            <span className="flex items-center gap-2">
+            <span className={`flex items-center gap-2 ${rise()}`} style={delayStyle(480)}>
               <span aria-hidden="true" className="text-mist">✓</span> No credit card required
             </span>
-            <span className="flex items-center gap-2">
+            <span className={`flex items-center gap-2 ${rise()}`} style={delayStyle(560)}>
               <span aria-hidden="true" className="text-mist">✓</span> Cancel anytime
+            </span>
+            {/* Trust badge — appears last in the entrance sequence. */}
+            <span className={`flex items-center gap-2 ${rise()}`} style={delayStyle(640)}>
+              <span aria-hidden="true" className="text-mist">✓</span> Free 14-day trial
             </span>
           </div>
         </div>
-        {/* Decorative product mockup: sample UI, hidden from assistive tech
-            (WCAG 1.1.1). The hero heading + copy carry the meaning. */}
-        <div aria-hidden="true">
+        {/* Interactive product demo (no aria-hidden: the mini-app has real,
+            keyboard-usable checkboxes — hiding it would break WCAG 1.3.1 /
+            4.1.2). */}
+        <div
+          className={`transition-all duration-700 ease-out ${
+            entered ? 'translate-x-0 scale-100 opacity-100' : 'translate-x-8 scale-[0.98] opacity-0'
+          }`}
+          style={delayStyle(200)}
+        >
           <DashboardMockup />
         </div>
       </div>
