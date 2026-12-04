@@ -232,7 +232,8 @@ export function CustomiseVisual() {
       <div className="mt-5 overflow-hidden rounded-xl bg-white ring-1 ring-slate-100">
         <div className="h-1.5 w-full transition-colors duration-300" style={{ backgroundColor: theme.color }} />
         <div className="p-4">
-          <div className="flex gap-1.5 border-b border-slate-100 pb-3">
+          {/* Decorative toolbar mock — glyphs only, hidden from AT. */}
+          <div className="flex gap-1.5 border-b border-slate-100 pb-3" aria-hidden="true">
             {['B', 'I', 'H1', '•—', '🔗'].map((t) => (
               <span key={t} className="rounded-md bg-slate-50 px-2.5 py-1 text-xs font-bold text-slate-500 ring-1 ring-slate-100">
                 {t}

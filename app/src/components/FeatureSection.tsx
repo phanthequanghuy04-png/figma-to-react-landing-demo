@@ -14,6 +14,10 @@ type FeatureSectionProps = {
   ctaLabel?: string
   ctaHref?: string
   visual: ReactNode
+  /** Set for visuals that contain real interactive controls (buttons).
+      Those must stay reachable for keyboard/screen-reader users, so the
+      visual wrapper is NOT aria-hidden for them (v2). */
+  interactiveVisual?: boolean
   flip?: boolean
   dark?: boolean
 }
@@ -31,6 +35,7 @@ export default function FeatureSection({
   ctaLabel,
   ctaHref = '#pricing',
   visual,
+  interactiveVisual = false,
   flip = false,
   dark = false,
 }: FeatureSectionProps) {
@@ -74,8 +79,13 @@ export default function FeatureSection({
           </div>
           {/* The visual is a decorative CSS illustration of the product UI;
               its sample text duplicates the section heading + copy, so hide it
-              from assistive technology (WCAG 1.1.1 decorative). */}
-          <div aria-hidden="true" className={flip ? 'min-w-0 lg:order-1' : 'min-w-0'}>
+              from assistive technology (WCAG 1.1.1 decorative) — EXCEPT when
+              it contains real interactive controls (v2 theme picker / clip
+              button), which must stay keyboard- and AT-reachable. */}
+          <div
+            aria-hidden={interactiveVisual ? undefined : true}
+            className={flip ? 'min-w-0 lg:order-1' : 'min-w-0'}
+          >
             {visual}
           </div>
         </div>

@@ -1,12 +1,15 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import StatsStrip from './components/StatsStrip'
 import FeatureSection, { Underlined } from './components/FeatureSection'
 import Pricing from './components/Pricing'
 import Sponsors from './components/Sponsors'
 import Apps from './components/Apps'
 import Testimonials from './components/Testimonials'
+import Faq from './components/Faq'
 import Cta from './components/Cta'
 import Footer from './components/Footer'
+import BackToTop from './components/BackToTop'
 import {
   NotesVisual,
   CollabVisual,
@@ -31,6 +34,9 @@ export default function App() {
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <Hero />
+
+        {/* v2 addition, not in the Figma file: stats strip right after Hero. */}
+        <StatsStrip />
 
         <FeatureSection
           id="features"
@@ -65,6 +71,7 @@ export default function App() {
           copy="Use the web clipper extension, available on Chrome and Firefox, to save web pages or take screenshots as notes."
           ctaLabel="Get started with the Whitepace extension"
           visual={<ExtensionVisual />}
+          interactiveVisual
           dark
         />
 
@@ -75,9 +82,10 @@ export default function App() {
               Customise it to <Underlined>Your Needs</Underlined>
             </>
           }
-          copy="Customise the app with plugins, custom themes and multiple text editors (Rich Text or Markdown). Or create your own scripts and plugins using the Extention API."
+          copy="Customise the app with plugins, custom themes and multiple text editors (Rich Text or Markdown). Or create your own scripts and plugins using the Extension API."
           ctaLabel="Get started customising Whitepace"
           visual={<CustomiseVisual />}
+          interactiveVisual
           flip
         />
 
@@ -90,8 +98,8 @@ export default function App() {
             </>
           }
           copy="Access your notes from your computer, phone or tablet by synchronising with various services, including whitepace, Dropbox and OneDrive. The app is available on Windows, macOS, Linux, Android and iOS. A terminal app is also available!"
-          cta="Try Taskey free"
-          ctaLabel="Try Taskey free — your work, everywhere you are"
+          cta="Try Whitepace free"
+          ctaLabel="Try Whitepace free — your work, everywhere you are"
           visual={<DevicesVisual />}
           dark
         />
@@ -111,9 +119,14 @@ export default function App() {
         <Sponsors />
         <Apps />
         <Testimonials />
+
+        {/* v2 addition, not in the Figma file: FAQ just before the final CTA. */}
+        <Faq />
+
         <Cta />
       </main>
       <Footer />
+      <BackToTop />
     </div>
   )
 }
