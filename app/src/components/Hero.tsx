@@ -37,7 +37,7 @@ export default function Hero() {
             </a>
             <a
               href="#cta"
-              aria-label="Contact sales — Whitepace for large teams"
+              aria-label="On a big team? Contact sales — Whitepace for large teams"
               className="inline-block py-1 text-base font-medium text-white/85 underline-offset-4 hover:underline"
             >
               On a big team? Contact sales
