@@ -1,0 +1,110 @@
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import FeatureSection, { Underlined } from './components/FeatureSection'
+import Pricing from './components/Pricing'
+import Sponsors from './components/Sponsors'
+import Apps from './components/Apps'
+import Testimonials from './components/Testimonials'
+import Cta from './components/Cta'
+import Footer from './components/Footer'
+import {
+  NotesVisual,
+  CollabVisual,
+  ExtensionVisual,
+  CustomiseVisual,
+  DevicesVisual,
+  DataVisual,
+} from './components/Visuals'
+
+/**
+ * Whitepace — SaaS landing page.
+ * Coded from the free Figma Community file "Whitepace — SaaS Landing Page"
+ * by Al Razi Siam (CC BY 4.0):
+ * https://www.figma.com/community/file/1156860863353724933/whitepace-saas-landing-page
+ */
+export default function App() {
+  return (
+    <div className="min-h-screen bg-white">
+      <Navbar />
+      <main>
+        <Hero />
+
+        <FeatureSection
+          id="features"
+          title={
+            <>
+              <Underlined>Project</Underlined> Management
+            </>
+          }
+          copy="Images, videos, PDFs and audio files are supported. Create math expressions and diagrams directly from the app. Take photos with the mobile app and save them to a note."
+          visual={<NotesVisual />}
+        />
+
+        <FeatureSection
+          title={
+            <>
+              Work <Underlined>together</Underlined>
+            </>
+          }
+          copy="With whitepace, share your notes with your colleagues and collaborate them. You can also publish a note to the internet and share the URLs with others."
+          visual={<CollabVisual />}
+          flip
+        />
+
+        <FeatureSection
+          title={
+            <>
+              Use as <Underlined>Extension</Underlined>
+            </>
+          }
+          copy="Use the web clipper extension, available on Chrome and Firefox, to save web pages or take screenshots as notes."
+          visual={<ExtensionVisual />}
+          dark
+        />
+
+        <FeatureSection
+          id="solutions"
+          title={
+            <>
+              Customise it to <Underlined>Your Needs</Underlined>
+            </>
+          }
+          copy="Customise the app with plugins, custom themes and multiple text editors (Rich Text or Markdown). Or create your own scripts and plugins using the Extention API."
+          visual={<CustomiseVisual />}
+          flip
+        />
+
+        <Pricing />
+
+        <FeatureSection
+          title={
+            <>
+              Your work, <Underlined>everywhere</Underlined> you are.
+            </>
+          }
+          copy="Access your notes from your computer, phone or tablet by synchronising with various services, including whitepace, Dropbox and OneDrive. The app is available on Windows, macOS, Linux, Android and iOS. A terminal app is also available!"
+          cta="Try Taskey free"
+          visual={<DevicesVisual />}
+          dark
+        />
+
+        <FeatureSection
+          title={
+            <>
+              100% <Underlined>your data</Underlined>
+            </>
+          }
+          copy="The app is open source and your notes are saved to an open format, so you'll always have access to them. Uses End-To-End Encryption (E2EE) to secure your notes and ensure no-one but yourself can access them."
+          visual={<DataVisual />}
+          flip
+        />
+
+        <Sponsors />
+        <Apps />
+        <Testimonials />
+        <Cta />
+      </main>
+      <Footer />
+    </div>
+  )
+}
