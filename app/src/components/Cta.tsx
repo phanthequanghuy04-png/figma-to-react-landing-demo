@@ -23,7 +23,7 @@ export default function Cta() {
           <a
             href="#pricing"
             aria-label="Contact sales — Whitepace for large teams"
-            className="font-medium text-white underline-offset-4 hover:underline"
+            className="inline-block py-1 font-medium text-white underline-offset-4 hover:underline"
           >
             Contact sales
           </a>

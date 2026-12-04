@@ -70,7 +70,7 @@ export default function Footer() {
           Accessibility demo — audited against WCAG 2.2 AA, see{' '}
           <a
             href="https://github.com/phanthequanghuy04-png/figma-to-react-landing-demo/blob/main/WCAG-AUDIT.md"
-            className="underline underline-offset-2 hover:text-white"
+            className="inline-block py-1 underline underline-offset-2 hover:text-white"
           >
             WCAG-AUDIT.md
           </a>
