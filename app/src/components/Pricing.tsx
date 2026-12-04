@@ -1,59 +1,17 @@
 import { useState } from 'react'
+import { YEARLY_DISCOUNT, priceFor, pricingPlans } from '../data/content'
+import type { PricingPlan } from '../data/content'
+import { useCountUp } from '../hooks/useCountUp'
+import { useReveal } from '../hooks/useReveal'
 
-type Plan = {
-  name: string
-  monthly: number
-  tagline: string
-  features: string[]
-  featured?: boolean
-  cta: string
+/** Organization pricing (v2 calculator): $49.99 covers the first 5 members,
+    then $5 per extra member. */
+const ORG_INCLUDED_MEMBERS = 5
+const ORG_EXTRA_PER_MEMBER = 5
+
+function orgMonthly(members: number): number {
+  return 49.99 + Math.max(0, members - ORG_INCLUDED_MEMBERS) * ORG_EXTRA_PER_MEMBER
 }
-
-const plans: Plan[] = [
-  {
-    name: 'Free',
-    monthly: 0,
-    tagline: 'Capture ideas and find them quickly',
-    features: [
-      'Sync unlimited devices',
-      '10 GB monthly uploads',
-      '200 MB max. note size',
-      'Customize home dashboard and access extra widgets',
-      'Connect primary Google Calendar account',
-      'Add due dates, reminders, and notifications to your tasks',
-    ],
-    cta: 'Get Started',
-  },
-  {
-    name: 'Personal',
-    monthly: 11.99,
-    tagline: 'Keep home and Family on track',
-    features: [
-      'Sync unlimited devices',
-      '10 GB monthly uploads',
-      '200 MB max. note size',
-      'Customize home dashboard and access extra widgets',
-      'Connect primary Google Calendar account',
-      'Add due dates, reminders, and notifications to your tasks',
-    ],
-    featured: true,
-    cta: 'Get Started',
-  },
-  {
-    name: 'Organization',
-    monthly: 49.99,
-    tagline: 'Capture ideas and find them quickly',
-    features: [
-      'Sync unlimited devices',
-      '10 GB monthly uploads',
-      '200 MB max. note size',
-      'Customize home dashboard and access extra widgets',
-      'Connect primary Google Calendar account',
-      'Add due dates, reminders, and notifications to your tasks',
-    ],
-    cta: 'Get Started',
-  },
-]
 
 function Check({ dark }: { dark?: boolean }) {
   return (
@@ -69,12 +27,48 @@ function Check({ dark }: { dark?: boolean }) {
   )
 }
 
+/** Price with a count-up animation when it changes (Monthly/Yearly toggle
+    or the team-size slider). `aria-live="polite"` announces the new price.
+    The count-up only starts once the section has scrolled into view, and
+    jumps straight to the final value under prefers-reduced-motion. */
+function AnimatedPrice({
+  target,
+  started,
+  featured,
+}: {
+  target: number
+  started: boolean
+  featured?: boolean
+}) {
+  const value = useCountUp(target, 700, started)
+  return (
+    <p
+      aria-live="polite"
+      className={`mt-1.5 text-3xl font-bold sm:text-4xl ${featured ? 'text-white' : 'text-ink'}`}
+    >
+      ${value.toFixed(2)}
+      <span className={`ml-1 text-sm font-medium ${featured ? 'text-white/70' : 'text-muted'}`}>
+        / month
+      </span>
+    </p>
+  )
+}
+
 export default function Pricing() {
   const [yearly, setYearly] = useState(false)
-  const price = (plan: Plan) => (yearly ? plan.monthly * 0.8 : plan.monthly)
+  const [members, setMembers] = useState(5)
+  const { ref, inView } = useReveal<HTMLElement>()
+
+  const price = (plan: PricingPlan): number => {
+    if (plan.name === 'Organization') {
+      const monthly = orgMonthly(members)
+      return yearly ? monthly * (1 - YEARLY_DISCOUNT) : monthly
+    }
+    return priceFor(plan, yearly)
+  }
 
   return (
-    <section id="pricing" className="bg-white">
+    <section id="pricing" ref={ref} className="bg-white">
       <div className="mx-auto max-w-[1440px] px-5 py-16 sm:py-20 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-[720px] text-center">
           <h2 className="text-[32px] font-bold leading-[1.15] tracking-tight text-ink sm:text-[44px] lg:text-[52px]">
@@ -106,15 +100,46 @@ export default function Pricing() {
               )
             })}
           </div>
+
+          {/* Team-size calculator — v2 ADDITION, not in the original Figma
+              file. It only changes the Organization price: $49.99 covers the
+              first 5 members, then $5 per extra member. */}
+          <div className="mx-auto mt-8 max-w-[520px] rounded-2xl bg-[#F7FAFF] p-5 text-left ring-1 ring-slate-100">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand">
+              New in v2 — pricing calculator
+            </p>
+            <label htmlFor="team-size" className="mt-2 block text-sm font-bold text-ink">
+              Team size: {members} {members === 1 ? 'member' : 'members'}
+            </label>
+            <input
+              id="team-size"
+              type="range"
+              min={1}
+              max={50}
+              step={1}
+              value={members}
+              onChange={(e) => setMembers(Number(e.target.value))}
+              aria-describedby="team-size-help"
+              className="mt-3 w-full accent-[#1D6AE5]"
+            />
+            <div className="flex justify-between text-xs font-medium text-slate-500" aria-hidden="true">
+              <span>1</span>
+              <span>50</span>
+            </div>
+            <p id="team-size-help" className="mt-2 text-xs leading-relaxed text-muted">
+              Organization is $49.99/month for your first 5 members, then $5 per extra member.
+              Slide to see the Organization price update below.
+            </p>
+          </div>
         </div>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-3 lg:gap-8">
-          {plans.map((plan) => (
+          {pricingPlans.map((plan) => (
             <article
               key={plan.name}
-              className={`relative flex flex-col rounded-2xl p-7 ring-1 sm:p-8 ${
+              className={`relative flex flex-col rounded-2xl p-7 ring-1 transition-transform duration-300 sm:p-8 ${
                 plan.featured
-                  ? 'bg-navy text-white shadow-[0_24px_60px_-16px_rgba(3,43,90,0.5)] ring-navy lg:-translate-y-3'
+                  ? 'bg-navy text-white shadow-[0_24px_60px_-16px_rgba(3,43,90,0.5)] ring-navy lg:-translate-y-3 hover:-translate-y-2 lg:hover:-translate-y-5'
                   : 'bg-white text-ink ring-slate-200'
               }`}
             >
@@ -124,12 +149,12 @@ export default function Pricing() {
                 </span>
               )}
               <h3 className="text-xl font-bold">{plan.name}</h3>
-              <p className={`mt-1.5 text-3xl font-bold sm:text-4xl ${plan.featured ? 'text-white' : 'text-ink'}`}>
-                ${price(plan).toFixed(2)}
-                <span className={`ml-1 text-sm font-medium ${plan.featured ? 'text-white/70' : 'text-muted'}`}>
-                  / month
-                </span>
-              </p>
+              <AnimatedPrice target={price(plan)} started={inView} featured={plan.featured} />
+              {plan.name === 'Organization' && (
+                <p className={`mt-1 text-xs ${plan.featured ? 'text-white/70' : 'text-muted'}`}>
+                  for {members} {members === 1 ? 'member' : 'members'}
+                </p>
+              )}
               <p className={`mt-2 text-sm ${plan.featured ? 'text-white/80' : 'text-muted'}`}>{plan.tagline}</p>
               <ul className="mt-6 flex-1 space-y-3">
                 {plan.features.map((feature) => (
