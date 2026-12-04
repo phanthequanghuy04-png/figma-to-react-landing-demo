@@ -1,56 +1,24 @@
-import { lazy, Suspense, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useRef, useState, type KeyboardEvent } from 'react'
 import { faqs } from '../data/content'
 import Reveal from './Reveal'
 
 /**
  * FAQ accordion — a v2 addition (not in the original Figma file).
- * One question open at a time, smooth height/opacity open/close via
- * lazy-loaded Motion (Framer Motion) so the exit animation can play and
- * the animation code stays out of the main bundle (spec §8.2).
+ * One question open at a time, smooth open/close via a CSS-only
+ * grid-rows height transition (no animation library — the Motion bundle
+ * was trimmed after Lighthouse mobile Performance measured 94 with JS
+ * weight as a contributor; Motion stays only for the testimonial
+ * carousel). `grid-rows-[0fr]` → `grid-rows-[1fr]` animates height
+ * without measuring it in JS, and `prefers-reduced-motion` collapses
+ * the transition via the global rule in index.css.
  *
  * Keyboard: buttons are natively operable with Enter/Space; ArrowUp /
  * ArrowDown move between questions, Home/End jump to the first/last.
  * Every button has aria-expanded + aria-controls pointing at its panel.
+ * Closed panels are `invisible` so screen readers skip them.
  */
-const FaqAnswer = lazy(() =>
-  import('motion/react').then((m) => ({
-    default: function FaqAnswerInner({
-      open,
-      reduced,
-      children,
-    }: {
-      open: boolean
-      reduced: boolean
-      children: ReactNode
-    }) {
-      if (reduced) return open ? <>{children}</> : null
-      return (
-        <m.AnimatePresence initial={false}>
-          {open ? (
-            <m.motion.div
-              key="answer"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="overflow-hidden"
-            >
-              {children}
-            </m.motion.div>
-          ) : null}
-        </m.AnimatePresence>
-      )
-    },
-  })),
-)
-
 export default function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
-  const [reducedMotion] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([])
 
   const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
@@ -122,22 +90,15 @@ export default function Faq() {
                     id={`faq-panel-${i}`}
                     role="region"
                     aria-labelledby={`faq-button-${i}`}
+                    className={`grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-out ${
+                      open ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0'
+                    }`}
                   >
-                    <Suspense
-                      fallback={
-                        open ? (
-                          <p className="pb-6 text-base leading-relaxed text-muted">
-                            {item.answer}
-                          </p>
-                        ) : null
-                      }
-                    >
-                      <FaqAnswer open={open} reduced={reducedMotion}>
-                        <p className="pb-6 text-base leading-relaxed text-muted">
-                          {item.answer}
-                        </p>
-                      </FaqAnswer>
-                    </Suspense>
+                    <div className="overflow-hidden">
+                      <p className="pb-6 text-base leading-relaxed text-muted">
+                        {item.answer}
+                      </p>
+                    </div>
                   </div>
                 </div>
               )

@@ -133,11 +133,14 @@ export default function Pricing() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-3 lg:gap-8">
+        {/* v2: 3 narrowed columns already at md (768px) instead of waiting
+            for lg — the tablet layout from spec §7.4. Cards get tighter
+            padding at md so the copy still fits. */}
+        <div className="mt-12 grid gap-6 md:grid-cols-3 md:gap-4 lg:gap-8">
           {pricingPlans.map((plan) => (
             <article
               key={plan.name}
-              className={`relative flex flex-col rounded-2xl p-7 ring-1 transition-transform duration-300 sm:p-8 ${
+              className={`relative flex flex-col rounded-2xl p-6 ring-1 transition-transform duration-300 sm:p-7 md:p-5 lg:p-8 ${
                 plan.featured
                   ? 'bg-navy text-white shadow-[0_24px_60px_-16px_rgba(3,43,90,0.5)] ring-navy lg:-translate-y-3 hover:-translate-y-2 lg:hover:-translate-y-5'
                   : 'bg-white text-ink ring-slate-200'

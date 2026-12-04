@@ -1,4 +1,4 @@
-# Figma to React Landing Demo — Whitepace SaaS Landing Page
+# Figma to React Landing Demo — Whitepace SaaS Landing Page (v2)
 
 A pixel-faithful React + TypeScript + Tailwind CSS build of a Figma landing
 page template, made as a portfolio demo for a **Figma → React + Tailwind
@@ -6,16 +6,48 @@ landing page** service.
 
 **Live demo:** https://phanthequanghuy04-png.github.io/figma-to-react-landing-demo/
 
-## Accessibility (WCAG 2.2 AA)
+## Screenshots (v2, captured from the live build)
 
-Audited 2026-12-05 against WCAG 2.2 AA and fixed in code — see
-**[WCAG-AUDIT.md](WCAG-AUDIT.md)** for the full report (before/after numbers,
-one table per issue, keyboard test log). Results: axe violations 1 rule × 34
-nodes → **0**; Lighthouse Accessibility 95 → **100**; keyboard walkthrough 40
-stops, no traps; no horizontal scroll at 320px. No overlay widget, no
-"100% compliant" claim — this is a 1-page demo audit, not a legal certification.
+![Hero — desktop 1440px](docs/screenshots/v2-hero-1440.png)
 
-## Figma source
+| Pricing | Testimonials |
+|---|---|
+| ![Pricing — desktop 1440px](docs/screenshots/v2-pricing-1440.png) | ![Testimonials carousel — desktop 1440px](docs/screenshots/v2-testimonials-1440.png) |
+
+| FAQ | Stats strip (v2 addition) |
+|---|---|
+| ![FAQ accordion — desktop 1440px](docs/screenshots/v2-faq-1440.png) | ![Stats strip — desktop 1440px](docs/screenshots/v2-stats-1440.png) |
+
+Tablet (768px) — hero stays one column with a shrunken, centred dashboard
+mockup whose sidebar stays visible; pricing shows 3 narrowed columns;
+sponsors sit in 2 rows:
+
+![Hero — tablet 768px](docs/screenshots/v2-hero-768.png)
+
+![Pricing — tablet 768px](docs/screenshots/v2-pricing-768.png)
+
+![Sponsors — tablet 768px](docs/screenshots/v2-sponsors-768.png)
+
+Full page at 1440px: [`docs/screenshots/v2-full-page-1440.png`](docs/screenshots/v2-full-page-1440.png).
+Mobile hero at 390px: [`docs/screenshots/v2-hero-390.png`](docs/screenshots/v2-hero-390.png).
+
+## Before / after — v1 → v2
+
+v1 is tagged [`v1`](https://github.com/phanthequanghuy04-png/figma-to-react-landing-demo/tree/v1)
+in git: the same page, static. v2 is the same page, alive.
+
+|  | v1 (static) | v2 (interactive) |
+|---|---|---|
+| Hero | ![Hero v1](docs/screenshots/v1-hero-1440.png) | ![Hero v2](docs/screenshots/v2-hero-1440.png) |
+| Interactions | 1 — the Monthly/Yearly pricing toggle | 10+ — dashboard mini-app (tick tasks, live weekly-goal bar, today's date), scroll reveals, navbar dropdowns + scroll-spy + reading progress, testimonial carousel (dots, prev/next, 6s autoplay, pauses on hover/focus), FAQ accordion, pricing calculator (team-size slider), validated email form, theme picker, back-to-top |
+| Motion | none | CSS + IntersectionObserver reveals; Motion (Framer Motion) lazy-loaded for the testimonial carousel only |
+| Accessibility | WCAG 2.2 AA audited, axe 0 violations | same, re-measured after v2 (see below) |
+
+v1 hero detail: the date was hardcoded ("Tuesday, Dec 4") and the task list
+was decoration. v2 shows today's real date and the checkboxes actually work —
+ticking one updates the "18 of 24 tasks done" weekly-goal bar.
+
+## Figma vs live
 
 Design: **"Whitepace — SaaS Landing Page"** by Al Razi Siam, from the Figma
 Community — free for personal and commercial use under **CC BY 4.0**.
@@ -26,26 +58,129 @@ Community — free for personal and commercial use under **CC BY 4.0**.
 Credit to the original designer is given here and in the site footer, as the
 CC BY 4.0 licence requires.
 
-## What the demo shows
+| # | Section in the Figma file | In the live demo | Notes |
+|---|---|---|---|
+| 1 | Navbar (logo + Products/Solutions/Resources/Pricing + Login + Try free) | ✅ | Dropdowns open for real (click, Esc closes, keyboard navigable) |
+| 2 | Hero "Get More Done with whitepace" + dashboard image | ✅ | Dashboard is a working mini-app, not a picture |
+| 3 | Project Management | ✅ | Progress bar animates on scroll |
+| 4 | Work together | ✅ | Online avatars pulse; collaborator count is live state |
+| 5 | Use as Extension (navy) | ✅ | "Clip page" button shows a "Saved to Whitepace" toast |
+| 6 | Customise it to Your Needs | ✅ | Theme picker actually re-colours the preview |
+| 7 | Pricing (Free $0 / Personal $11.99 / Organization $49.99, "Most Popular" on Personal) | ✅ | Distinct feature lists per plan (the template listed the same 6 features 3×); count-up prices; team-size calculator |
+| 8 | Your work, everywhere you are (navy, devices) | ✅ | Typo fixed: "Try Taskey free" → "Try Whitepace free" |
+| 9 | 100% your data (encryption) | ✅ | Terminal types its lines in sequence |
+| 10 | Our sponsors (Apple, Microsoft, Slack, Google) | ✅ | SVG wordmarks, `role="img"`, 60% → 100% opacity on hover |
+| 11 | Work with Your Favorite Apps (navy) | ✅ | Real app logos (Simple Icons, CC0 — see Credits) instead of letter tiles |
+| 12 | Testimonials (3 cards, middle card navy) | ✅ | Real carousel; 3 distinct people instead of the template's one person ×3 |
+| 13 | Try Whitepace today (CTA, navy) | ✅ | Email form with real validation (`aria-invalid`, error announced) |
+| 14 | Footer | ✅ | Focus rings; links to the Figma source and this repo |
+| — | FAQ | ➕ v2 addition | Not in the Figma file — 6 questions, one open at a time |
+| — | Stats strip after the hero | ➕ v2 addition | Not in the Figma file — 4 numbers, **illustrative demo figures** |
+| — | Pricing calculator (team-size slider) | ➕ v2 addition | Not in the Figma file — Organization is $49.99 for 5 members, then $5 per extra member |
 
-The full landing page, section by section, exactly as designed in Figma:
+**Deliberate deviations from the template** (all noted, none silent):
 
-- Sticky navbar with mobile menu
-- Hero — "Get More Done with Whitepace" with a CSS-built product dashboard mockup
-- Project Management, Work together, Use as Extension, Customise it to Your Needs
-- Pricing with a working Monthly / Yearly toggle (yearly = −20%)
-- Your work, everywhere you are · 100% your data
-- Sponsors (Apple, Microsoft, Slack, Google) · Favorite apps (Zapier integrations)
-- Client testimonials · "Try Whitepace today" CTA · Footer
+- **Typos fixed from the original template:** "What Our Clients Says" →
+  "What Our Clients Say", "Extention" → "Extension", "Try Taskey free" →
+  "Try Whitepace free". Layout, colours and spacing stay pixel-faithful;
+  the English is corrected because clients read it.
+- **Button blue darkened from `#4F9CF9` to `#1D6AE5` to meet WCAG AA.**
+  White text on the Figma blue was 2.81:1; on `#1D6AE5` it is 4.95:1.
+  `#4F9CF9` is kept for decoration (icons, rules) where no text sits on it.
+- **Stats are illustrative demo figures**, not real Whitepace metrics — the
+  page says so under the numbers ("Illustrative demo figures").
 
-Responsive on mobile and desktop. All illustrations are built with CSS/SVG —
-no image assets — so the page loads fast with zero external dependencies
-besides the Inter font.
+## Measured performance — no invented numbers
+
+Measured 2026-12-05 with Lighthouse 13.7.0 (CLI) against a local production
+build served by `vite preview`, in headless Chromium. Full reports:
+[`docs/lighthouse/mobile.report.html`](docs/lighthouse/mobile.report.html) and
+[`docs/lighthouse/desktop.report.html`](docs/lighthouse/desktop.report.html)
+(JSON alongside).
+
+|  | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| **Mobile** | **98** | **100** | **96** | **100** |
+| **Desktop** | **100** | **100** | **96** | **100** |
+
+Mobile detail: FCP 1.4s, LCP 1.4s, TBT 140ms, CLS 0, Speed Index 1.6s.
+Desktop detail: FCP 0.4s, LCP 0.7s, TBT 10ms, CLS 0, Speed Index 0.7s.
+
+- **axe-core: 0 violations** (Critical/Serious: 0) — run against the same
+  served build, full page. See **[WCAG-AUDIT.md](WCAG-AUDIT.md)** for the
+  v1 audit report (axe 34 nodes → 0, Accessibility 95 → 100, 40-stop
+  keyboard walkthrough, no horizontal scroll at 320px).
+- **Best Practices is 96, not 100**, because of one console error in this
+  test environment only: the Google Fonts request fails through the sandbox
+  egress proxy (`ERR_TUNNEL_CONNECTION_FAILED`). On a normal network the
+  font loads and the error does not occur. It is an environment artefact,
+  not a site bug — recorded honestly rather than hidden.
+- **Bundle (gzip, measured from the production build):** total JS
+  **141.75 KB** — main chunk 86.77 KB + lazy-loaded Motion chunks ~55 KB.
+  That is **over the ≤130 KB budget** in the v2 spec. The FAQ accordion was
+  converted from Motion to a CSS-only height transition after the first
+  measurement (mobile Performance 94, TBT 290ms) — that took mobile
+  Performance to 98 and TBT to 140ms, but Motion is still lazy-loaded for
+  the testimonial carousel, so the total only fell from ~146 KB to
+  141.75 KB. The number is recorded as-is; the next step, if the budget
+  must be met, is replacing the carousel animation with CSS too.
+- **Responsive / reflow:** no horizontal overflow at 390px, 768px or
+  1440px (measured `documentElement.scrollWidth === innerWidth` at all
+  three widths — WCAG 1.4.10). Tablet layout: hero 1 column with a
+  600px centred mockup and visible sidebar, pricing 3 narrowed columns,
+  sponsors 2 rows.
+- **SEO:** Open Graph tags + Twitter card (`summary`) + JSON-LD
+  (`SoftwareApplication`) in `index.html`. There is **no `og:image`**: the
+  demo ships zero raster images, and referencing an image that does not
+  exist would be worse than omitting the tag.
+
+## What this demo proves (skills demonstrated)
+
+- **Pixel-perfect Figma → React** — same sections, order, tokens
+  (`#043873`, `#4F9CF9`, `#FFE492`, `#A7CEFC`, Inter) and spacing as the
+  file; the Figma-vs-live table above is the evidence.
+- **Responsive on 3 devices** — mobile 390px / tablet 768px (its own
+  layout, not just "mobile stretched") / desktop 1440px.
+- **Motion / Framer Motion** — scroll reveals (IntersectionObserver +
+  CSS), hero entrance, count-ups, and a lazy-loaded Motion carousel.
+- **WCAG 2.2 AA** — skip link, visible focus rings on light and dark
+  backgrounds, 4.5:1+ text contrast, correct ARIA, `prefers-reduced-motion`
+  respected everywhere, axe 0 violations.
+- **Form validation** — CTA email field: bad format → inline error +
+  `aria-invalid` + `role="alert"`; valid → success state (no data leaves
+  the browser; it is a demo).
+- **Pricing calculator** — team-size slider recomputes the Organization
+  price live, with `aria-live` announcements.
+
+## How it was built (4 steps)
+
+1. **Tokens first** — read the Figma values (colours, font, spacing) into
+   Tailwind theme tokens; build the page section by section with reusable
+   components (`FeatureSection`, `Reveal`, `Swash`).
+2. **Make it live** — replace decoration with state: the dashboard
+   mini-app, carousel, accordion, calculator and form, all in
+   `app/src/data/content.ts` + small hooks (`useReveal`, `useCountUp`) so
+   copy and logic stay separate from layout.
+3. **Make it accessible** — skip link, focus-visible rings, contrast fixes
+   (the `#1D6AE5` blue), ARIA on every interactive widget, reduced-motion
+   support; then measure with axe-core and fix to 0 violations.
+4. **Measure, then ship** — Lighthouse mobile + desktop on the production
+   build, fix what the numbers point at (the FAQ Motion trim above), record
+   the real scores in this README, and deploy to GitHub Pages.
+
+## Credits
+
+- Design: "Whitepace — SaaS Landing Page" by Al Razi Siam, Figma Community,
+  CC BY 4.0.
+- App logos in "Work with Your Favorite Apps": brand icons from
+  [Simple Icons](https://simpleicons.org) (CC0 1.0), drawn as inline SVG.
+- Sponsor wordmarks are simplified SVG/text redraws, not official assets.
 
 ## Stack
 
 - React 19 + TypeScript + Vite 8
 - Tailwind CSS v4 (`@tailwindcss/vite`)
+- Motion v12 (`motion/react`, lazy-loaded — testimonial carousel only)
 - Deployed with GitHub Pages (`.github/workflows/pages.yml`)
 
 ## Run it locally

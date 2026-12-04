@@ -87,9 +87,11 @@ export default function Hero() {
         </div>
         {/* Interactive product demo (no aria-hidden: the mini-app has real,
             keyboard-usable checkboxes — hiding it would break WCAG 1.3.1 /
-            4.1.2). */}
+            4.1.2). At md (768px) the hero stays 1 column but the mockup
+            shrinks to a centred 600px and keeps its sidebar visible
+            (sidebar shows from sm up) — the tablet layout from spec §7.4. */}
         <div
-          className={`transition-all duration-700 ease-out ${
+          className={`mx-auto w-full max-w-[600px] transition-all duration-700 ease-out md:mx-auto lg:mx-0 lg:max-w-none ${
             entered ? 'translate-x-0 scale-100 opacity-100' : 'translate-x-8 scale-[0.98] opacity-0'
           }`}
           style={delayStyle(200)}

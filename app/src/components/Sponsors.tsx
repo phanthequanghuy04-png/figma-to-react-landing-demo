@@ -88,7 +88,9 @@ export default function Sponsors() {
           Our sponsors
         </h2>
         <Reveal className="mt-12">
-          <div className="flex flex-wrap items-center justify-center gap-x-14 gap-y-8 sm:gap-x-20">
+          {/* v2: 2 rows of 2 at md (768px) — the tablet layout from spec
+              §7.4 — then back to one centred row at lg. */}
+          <div className="flex flex-wrap items-center justify-center gap-x-14 gap-y-8 sm:gap-x-20 md:grid md:grid-cols-2 md:justify-items-center md:gap-y-10 lg:flex lg:flex-wrap lg:gap-x-20">
             {sponsors.map((sponsor) => (
               <span
                 key={sponsor.name}
