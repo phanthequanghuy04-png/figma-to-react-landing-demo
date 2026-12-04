@@ -63,6 +63,22 @@ export default function Footer() {
             <a href="#top" className="inline-block py-1 hover:text-white">Terms &amp; privacy</a>
             <a href="#top" className="inline-block py-1 hover:text-white">Security</a>
             <a href="#top" className="inline-block py-1 hover:text-white">Status</a>
+            <a
+              href="https://www.figma.com/community/file/1156860863353724933/whitepace-saas-landing-page"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-block py-1 hover:text-white"
+            >
+              Figma source
+            </a>
+            <a
+              href="https://github.com/phanthequanghuy04-png/figma-to-react-landing-demo"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-block py-1 hover:text-white"
+            >
+              GitHub repo
+            </a>
           </div>
           <p>© 2026 Whitepace LLC. Demo built from a Figma template.</p>
         </div>
